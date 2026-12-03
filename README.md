@@ -3,36 +3,40 @@ A library of some basic container
 
 ## Build Methods
 
-### Building in `Linux`
+### Get `Library` Directly
+
+> This part can tell you how to get static library of this project  
+
 #### Git clone  
+
 ```shell
-git clone https://github.com/Flmpx/hmfocx.git
+git clone https://github.com/Flmpx/hmfocx.git && cd hmfocx
 ```
-#### Build with cmake(enter the `build` folder firstly)  
+
+
+#### Build with cmake
+
 ```shell
-cmake ..
+cmake -B build -S . 
 ```
-#### Generate the static library(this operation is also done in the `build` folder)  
+
+
+#### Generate the static library
+
 ```shell
-make
+cmake --build build
 ```
+
+
 #### Everything has been done  
-you can find a file named `libhmfocx.a` in the `bin` folder, this is a static library about this project
+
+you can find a static library named `libhmfocx.a` in the `bin` folder, and you can use it in your project  
 
 
-### Building in `Windows` (MinGW)
-#### The steps are the same as above, just the command is different
-```shell
-git clone https://github.com/Flmpx/hmfocx.git
-
-cmake .. -G "MinGW Makefiles"
-
-mingw32-make
-```
 
 ### Use `CMake` Completely
 
-I strongly suggest you to use `cmake` to clone, build and use this library(In that case, you can see some comments when you use this function)  
+> I strongly suggest you to use `cmake` to clone, build and use this library(In that case, you can see some comments when you use this function)  
 
 #### Add some code in `CMakeLists.txt` of your project  
 
@@ -53,12 +57,9 @@ FetchContent_MakeAvailable(hmfocx)
 target_link_libraries(your_executable PRIVATE hmfocx)
 ```
 
-#### Run some common build commands of `cmake`  
+#### Run some normal commands of `cmake`  
 ```shell
-mkdir build 
-cd build
-cmake ..
-make
+cmake -B build -S . && cmake --build build
 ```
 
 ## Detail Information About Containers

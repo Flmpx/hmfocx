@@ -178,11 +178,11 @@ And `HMFOCX_BUILD_TEST` is the main option to start test build
 For example, run next command when run list test  
 
 ```shell
-mkdir build
-cd build
-cmake -DHMFOCX_BUILD_TEST=ON -DHMFOCX_LIST_TEST=ON ..
-make
-ctest -V
+cmake -B build -S . -DHMFOCX_BUILD_TEST=ON -DHMFOCX_LIST_TEST=ON
+
+cmake --build build 
+
+cd build && ctest -V
 ```
 
 
