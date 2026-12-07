@@ -80,10 +80,10 @@ void test_str_init_reserve() {
     
 }
 
-void test_str_append() {
+void test_str_append_cstr() {
     int fail_cnt = 0;
     int tag = 0;
-    print_run("STR | FUNC | APPEND");
+    print_run("STR | FUNC | APPEND CSTR");
 
     hm_str str;
     hm_str_init(&str);
@@ -103,14 +103,14 @@ void test_str_append() {
     for (int i = 0; i < repeat_cnt; i++) {
         
         for (int j = 0; j < num; j++) {
-            if (hm_str_append(&str, strings[j], strlen(strings[j])) != hm_str_ret_suc) {
+            if (hm_str_append_cstr(&str, strings[j], strlen(strings[j])) != hm_str_ret_suc) {
                 fail++;
             }
         }
 
     }
     test_str_integrity(&str, &fail_cnt, tag++, repeat_cnt * len_every_repeat);
-    check_res(fail == 0, "append function should return suc", &fail_cnt, tag++);
+    check_res(fail == 0, "append_cstr function should return suc", &fail_cnt, tag++);
 
     /* verify */
     const char* s = str.val;
@@ -130,7 +130,7 @@ void test_str_append() {
 
     hm_str_free(&str);
 
-    print_end("STR | FUNC | APPEND", fail_cnt);
+    print_end("STR | FUNC | APPEND CSTR", fail_cnt);
     HM_TEST_COUNTER
 }
 
@@ -158,7 +158,7 @@ void test_str_get() {
     /* append */
     for (int i = 0; i < repeat_cnt; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
             strcat(compare_str, strings[j]);
         }
     }
@@ -216,7 +216,7 @@ void test_str_pop() {
     /* append */
     for (int i = 0; i < repeat_cnt; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
         }
     }
     /* pop */
@@ -259,7 +259,7 @@ void test_str_clear() {
     /* append */
     for (int i = 0; i < repeat_cnt; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
         }
     }
     size_t capacity = hm_str_capacity(&str);
@@ -295,7 +295,7 @@ void test_str_free() {
     /* append */
     for (int i = 0; i < repeat_cnt; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
         }
     }
 
@@ -323,7 +323,7 @@ void test_str_shrink() {
     /* append */
     for (int i = 0; i < repeat_cnt; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
         }
     }
 
@@ -332,7 +332,7 @@ void test_str_shrink() {
     /* append */
     for (int i = 0; i < repeat_cnt / 10; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
         }
     }
 
@@ -388,7 +388,7 @@ void test_str_shrink_to_fit() {
     /* append */
     for (int i = 0; i < repeat_cnt; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
         }
     }
 
@@ -397,7 +397,7 @@ void test_str_shrink_to_fit() {
     /* append */
     for (int i = 0; i < repeat_cnt / 10; i++) {
         for (int j = 0; j < num; j++) {
-            hm_str_append(&str, strings[j], strlen(strings[j]));
+            hm_str_append_cstr(&str, strings[j], strlen(strings[j]));
         }
     }
 
@@ -414,10 +414,10 @@ void test_str_shrink_to_fit() {
     HM_TEST_COUNTER
 }
 
-void test_append_empty_string_in_str() {
+void test_append_empty_cstr() {
     int fail_cnt = 0;
     int tag = 0;
-    print_run("STR | BOUNDARY | APPEND EMPTY STRING");
+    print_run("STR | BOUNDARY | APPEND EMPTY CSTR");
 
     hm_str str;
     hm_str_init(&str);
@@ -427,11 +427,11 @@ void test_append_empty_string_in_str() {
 
     int fail = 0;
     for (int i = 0; i < cnt; i++) {
-        if (hm_str_append(&str, string, 0) != hm_str_ret_suc) {
+        if (hm_str_append_cstr(&str, string, 0) != hm_str_ret_suc) {
             fail++;
         }
     }
-    check_res(fail == 0, "append function should return suc when append many empty string", &fail_cnt, tag++);
+    check_res(fail == 0, "append_cstr function should return suc when append many empty string", &fail_cnt, tag++);
     check_res(str.capacity <= 17, "the str's capacity shouldn't be big when append many empty string", &fail_cnt, tag++);
     test_str_integrity(&str, &fail_cnt, tag++, 0);
 
@@ -441,11 +441,11 @@ void test_append_empty_string_in_str() {
     hm_str_free(&str);
     
 
-    print_end("STR | BOUNDARY | APPEND EMPTY STRING", fail_cnt);
+    print_end("STR | BOUNDARY | APPEND EMPTY CSTR", fail_cnt);
     HM_TEST_COUNTER
 }
 
-void test_append_empty_ch_in_str() {
+void test_append_empty_ch() {
     int fail_cnt = 0;
     int tag = 0;
     print_run("STR | BOUNDARY | APPEND EMPTY CHARACTER");
@@ -533,14 +533,14 @@ void test_oper_empty_str() {
     /* append */
     hm_str_init(&str);
     char* string = "abcdefg";
-    hm_str_append(&str, string, strlen(string));
+    hm_str_append_cstr(&str, string, strlen(string));
     check_res(strcmp(hm_str_get(&str, 0), string) == 0, "the string is wrong when append a string on a empty str", &fail_cnt, tag++);
     test_str_integrity(&str, &fail_cnt, tag++, strlen(string));
     hm_str_free(&str);
     
     hm_str_init_reserve(&str, capacity);
     string = "abcdefg";
-    hm_str_append(&str, string, strlen(string));
+    hm_str_append_cstr(&str, string, strlen(string));
     check_res(strcmp(hm_str_get(&str, 0), string) == 0, "the string is wrong when append a string on a empty str but have many capacity", &fail_cnt, tag++);
     test_str_integrity(&str, &fail_cnt, tag++, strlen(string));
     hm_str_free(&str);
@@ -594,13 +594,11 @@ void test_oper_empty_str() {
 
 
 
-void test_str_append_stress() {
+void test_str_append_cstr_stress() {
     int fail_cnt = 0;
     int tag = 0;
-    print_run("STR | STRESS | APPEND");
+    print_run("STR | STRESS | APPEND CSTR");
 
-    hm_str str;
-    hm_str_init(&str);
 
     const char* string = "abcdefghigklmnopqrstuvwxyz1234567890, Hello, I'm Flmpx, Could you give me a star. This a library about hm. HM is my flag";
 
@@ -614,13 +612,13 @@ void test_str_append_stress() {
         int fail = 0;
         clock_t start = clock();
         for (int j = 0; j < nums[i]; j++) {
-            if (hm_str_append(&str, string, strlen(string)) != hm_str_ret_suc) {
+            if (hm_str_append_cstr(&str, string, strlen(string)) != hm_str_ret_suc) {
                 fail++;
             }
         }
         clock_t end = clock();
         print_run_time("APPEND", start, end, nums[i] * len_every, nums[i]);
-        check_res(fail == 0, "append should return suc", &fail_cnt, tag++);
+        check_res(fail == 0, "append_cstr should return suc", &fail_cnt, tag++);
         test_str_integrity(&str, &fail_cnt, tag++, len_every * nums[i]);
         /* verify */
         fail = 0;
@@ -635,18 +633,16 @@ void test_str_append_stress() {
     }
     
 
-    print_end("STR | STRESS | APPEND", fail_cnt);
+    print_end("STR | STRESS | APPEND CSTR", fail_cnt);
     HM_TEST_COUNTER
 }
 
 
-void test_str_append_with_reserve_stress() {
+void test_str_append_cstr_with_reserve_stress() {
     int fail_cnt = 0;
     int tag = 0;
-    print_run("STR | STRESS | APPEND WITH RESERVE");
+    print_run("STR | STRESS | APPEND CSTR WITH RESERVE");
 
-    hm_str str;
-    hm_str_init(&str);
 
     const char* string = "abcdefghigklmnopqrstuvwxyz1234567890, Hello, I'm Flmpx, Could you give me a star. This a library about hm. HM is my flag";
 
@@ -660,13 +656,13 @@ void test_str_append_with_reserve_stress() {
         int fail = 0;
         clock_t start = clock();
         for (int j = 0; j < nums[i]; j++) {
-            if (hm_str_append(&str, string, strlen(string)) != hm_str_ret_suc) {
+            if (hm_str_append_cstr(&str, string, strlen(string)) != hm_str_ret_suc) {
                 fail++;
             }
         }
         clock_t end = clock();
         print_run_time("APPEND", start, end, nums[i] * len_every, nums[i]);
-        check_res(fail == 0, "append should return suc", &fail_cnt, tag++);
+        check_res(fail == 0, "append_cstr should return suc", &fail_cnt, tag++);
         test_str_integrity(&str, &fail_cnt, tag++, len_every * nums[i]);
         /* verify */
         fail = 0;
@@ -681,7 +677,7 @@ void test_str_append_with_reserve_stress() {
     }
     
 
-    print_end("STR | STRESS | APPEND WITH RESERVE", fail_cnt);
+    print_end("STR | STRESS | APPEND CSTR WITH RESERVE", fail_cnt);
     HM_TEST_COUNTER
 }
 
@@ -690,8 +686,6 @@ void test_str_append_ch_stress() {
     int tag = 0;
     print_run("STR | STRESS | APPEND CHARACTER");
 
-    hm_str str;
-    hm_str_init(&str);
 
     char chs[] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 
                   'H', 'I', 'G', 'K', 'L', 'M', 'N', 
@@ -742,8 +736,6 @@ void test_str_append_ch_with_reserve_stress() {
     int tag = 0;
     print_run("STR | STRESS | APPEND CHARACTER WITH RESERVE");
 
-    hm_str str;
-    hm_str_init(&str);
 
     char chs[] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 
                   'H', 'I', 'G', 'K', 'L', 'M', 'N', 
@@ -833,12 +825,247 @@ void test_str_append_ch() {
 }
 
 
+void test_str_append() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | FUNC | APPEND");
+
+    hm_str str;
+    hm_str_init(&str);
+
+    const char* strings[] = {"a", "bb", "ccc", "dddd", "eeeee", "ffffff", "ggggggg"};
+    int num = sizeof(strings) / sizeof(const char*);
+    
+    hm_str strs[num];
+    for (int i = 0; i < num; i++) {
+        hm_str_init(strs + i);
+        hm_str_append_cstr(strs + i, strings[i], strlen(strings[i]));
+    }
+
+    int repeat_cnt = 64;
+    int len_every_repeat = 0;
+    /* get the length of every repeat append */
+    for (int i = 0; i < num; i++) {
+        len_every_repeat += hm_str_len(strs + i);
+    }
+
+    int fail = 0;
+    /* append */
+    for (int i = 0; i < repeat_cnt; i++) {
+        
+        for (int j = 0; j < num; j++) {
+            if (hm_str_append(&str, strs + j) != hm_str_ret_suc) {
+                fail++;
+            }
+        }
+
+    }
+    test_str_integrity(&str, &fail_cnt, tag++, repeat_cnt * len_every_repeat);
+    check_res(fail == 0, "append function should return suc", &fail_cnt, tag++);
+
+    /* verify */
+    const char* s = str.val;
+    size_t now_len = 0;
+    fail = 0;
+    for (int i = 0; i < repeat_cnt; i++) {
+
+        for (int j = 0; j < num; j++) {
+            int len = hm_str_len(strs + j);
+            if (strncmp(s + now_len, strings[j], len)) {
+                fail++;
+            }
+            now_len += len;
+        }
+    }
+    check_res(fail == 0, "the some string in str is wrong", &fail_cnt, tag++);
+
+    hm_str_free(&str);
+    for (int i = 0; i < num; i++) {
+        hm_str_free(strs + i);
+    }
+
+    print_end("STR | FUNC | APPEND", fail_cnt);
+    HM_TEST_COUNTER
+}
+
+void test_append_empty_str() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | BOUNDARY | APPEND EMPTY STRING");
+
+    hm_str str;
+    hm_str_init(&str);
+
+    hm_str empty_str;
+    hm_str_init(&empty_str);
+
+    int cnt = 10000;
+
+    int fail = 0;
+    for (int i = 0; i < cnt; i++) {
+        if (hm_str_append(&str, &empty_str) != hm_str_ret_suc) {
+            fail++;
+        }
+    }
+    check_res(fail == 0, "append function should return suc when append many empty string", &fail_cnt, tag++);
+    check_res(str.capacity <= 17, "the str's capacity shouldn't be big when append many empty string", &fail_cnt, tag++);
+    test_str_integrity(&str, &fail_cnt, tag++, 0);
+
+    const char* s = hm_str_get(&str, 0);
+    check_res(strcmp(s, "") == 0, "the string should be empty string when append many empty string", &fail_cnt, tag++);
+
+    hm_str_free(&str);
+    hm_str_free(&empty_str);
+
+    print_end("STR | BOUNDARY | APPEND EMPTY STRING", fail_cnt);
+    HM_TEST_COUNTER
+}
+
+void test_str_append_stress() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | STRESS | APPEND");
+
+
+    const char* string = "abcdefghigklmnopqrstuvwxyz1234567890, Hello, I'm Flmpx, Could you give me a star. This a library about hm. HM is my flag";
+
+    hm_str sub_str;
+    hm_str_init(&sub_str);
+    hm_str_append_cstr(&sub_str, string, strlen(string));
+
+    size_t len_every = hm_str_len(&sub_str);
+
+    size_t nums[] = {1000000, 2000000, 5000000, 10000000, 20000000};
+    int cnt = sizeof(nums) / sizeof(size_t);
+    for (int i = 0; i < cnt; i++) {
+        hm_str str;
+        hm_str_init(&str);
+        int fail = 0;
+        clock_t start = clock();
+        for (int j = 0; j < nums[i]; j++) {
+            if (hm_str_append(&str, &sub_str) != hm_str_ret_suc) {
+                fail++;
+            }
+        }
+        clock_t end = clock();
+        print_run_time("APPEND", start, end, nums[i] * len_every, nums[i]);
+        check_res(fail == 0, "append should return suc", &fail_cnt, tag++);
+        test_str_integrity(&str, &fail_cnt, tag++, len_every * nums[i]);
+        /* verify */
+        fail = 0;
+        for (int j = 0; j < nums[i]; j++) {
+            const char* s = hm_str_get(&str, j * len_every);
+            if (strncmp(s, string, len_every)) {
+                fail++;
+            }
+        }
+        check_res(fail == 0, "the string in str is wrong after append stressful", &fail_cnt, tag++);
+        hm_str_free(&str);
+    }
+
+    hm_str_free(&sub_str);
+    
+
+    print_end("STR | STRESS | APPEND", fail_cnt);
+    HM_TEST_COUNTER
+}
+
+void test_str_append_with_reserve_stress() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | STRESS | APPEND WITH RESERVE");
+
+
+    const char* string = "abcdefghigklmnopqrstuvwxyz1234567890, Hello, I'm Flmpx, Could you give me a star. This a library about hm. HM is my flag";
+
+    hm_str sub_str;
+    hm_str_init(&sub_str);
+    hm_str_append_cstr(&sub_str, string, strlen(string));
+
+    size_t len_every = hm_str_len(&sub_str);
+
+    size_t nums[] = {1000000, 2000000, 5000000, 10000000, 20000000};
+    int cnt = sizeof(nums) / sizeof(size_t);
+    for (int i = 0; i < cnt; i++) {
+        hm_str str;
+        hm_str_init_reserve(&str, nums[i] * len_every);
+        int fail = 0;
+        clock_t start = clock();
+        for (int j = 0; j < nums[i]; j++) {
+            if (hm_str_append(&str, &sub_str) != hm_str_ret_suc) {
+                fail++;
+            }
+        }
+        clock_t end = clock();
+        print_run_time("APPEND", start, end, nums[i] * len_every, nums[i]);
+        check_res(fail == 0, "append should return suc", &fail_cnt, tag++);
+        test_str_integrity(&str, &fail_cnt, tag++, len_every * nums[i]);
+        /* verify */
+        fail = 0;
+        for (int j = 0; j < nums[i]; j++) {
+            const char* s = hm_str_get(&str, j * len_every);
+            if (strncmp(s, string, len_every)) {
+                fail++;
+            }
+        }
+        check_res(fail == 0, "the string in str is wrong after append stressful", &fail_cnt, tag++);
+        hm_str_free(&str);
+    }
+
+    hm_str_free(&sub_str);
+    
+
+    print_end("STR | STRESS | APPEND WITH RESERVE", fail_cnt);
+    HM_TEST_COUNTER
+}
+
+void test_append_self() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | BOUNDARY | APPEND SELF");
+
+    hm_str str;
+    hm_str_init(&str);
+
+    const char* strings = "abcdefghigklmnopqrstuvwxyz1234567890";
+    hm_str_append_cstr(&str, strings, strlen(strings));
+
+    size_t len = hm_str_len(&str);
+
+    int cnt = 20;
+
+    int fail = 0;
+    /* append */
+    for (int i = 0; i < cnt; i++) {
+        if (hm_str_append(&str, &str) != hm_str_ret_suc) {
+            fail++;
+        }
+    }
+    test_str_integrity(&str, &fail_cnt, tag++, len * (0x1 << cnt));
+    check_res(fail == 0, "append function should return suc when append itself", &fail_cnt, tag++);
+
+    /* verify */
+    fail = 0;
+    for (int i = 0; i < (0x1 << cnt); i++) {
+        if (strncmp(hm_str_get(&str, i * len), strings, len) != 0) {
+            fail++;
+        }
+    }
+    check_res(fail == 0, "the some string in str is wrong after append itself", &fail_cnt, tag++);
+
+    hm_str_free(&str);
+
+    print_end("STR | BOUNDARY | APPEND SELF", fail_cnt);
+    HM_TEST_COUNTER
+}
+
+
 void function_test() {
     test_str_init();                                                                        printf("\n");
 
     test_str_init_reserve();                                                                printf("\n");
 
-    test_str_append();                                                                      printf("\n");
+    test_str_append_cstr();                                                                  printf("\n");
 
     test_str_get();                                                                         printf("\n");
 
@@ -853,15 +1080,21 @@ void function_test() {
     test_str_shrink_to_fit();                                                               printf("\n");
 
     test_str_append_ch();                                                                   printf("\n");
-
+    
+    test_str_append();                                                                      printf("\n");
+    
 }
 
 void boundary_test() {
-    test_append_empty_string_in_str();                                                      printf("\n");
+    test_append_empty_str();                                                                printf("\n");
 
-    test_append_empty_ch_in_str();                                                          printf("\n");
+    test_append_empty_cstr();                                                               printf("\n");
+
+    test_append_empty_ch();                                                                 printf("\n");
 
     test_oper_empty_str();                                                                  printf("\n");    
+
+    test_append_self();                                                                     printf("\n");
     
 }
 
@@ -869,6 +1102,10 @@ void stress_test() {
     test_str_append_stress();                                                               printf("\n");   
 
     test_str_append_with_reserve_stress();                                                  printf("\n");
+
+    test_str_append_cstr_stress();                                                           printf("\n");   
+
+    test_str_append_cstr_with_reserve_stress();                                              printf("\n");
 
     test_str_append_ch_stress();                                                            printf("\n");
 

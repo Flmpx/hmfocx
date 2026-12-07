@@ -128,6 +128,16 @@ len: 0, capacity: 1314
 
 ```c
 /**
+ * Append str in str
+ * 
+ * @note Append itself is allowed
+ * 
+ * @return Return **hm_str_ret_error** when append fail
+ * @return Return **hm_str_ret_suc** when append success
+ */
+hm_str_ret hm_str_append(hm_str* str, hm_str* sub_str);
+
+/**
  * Append string in str
  * 
  * @note Use the parameter to set the length of sub_str
@@ -138,7 +148,7 @@ len: 0, capacity: 1314
  * @warning Append itself is prohibited
  * @warning The parameter **sub_str** shouldn't be **NULL**
  */
-hm_str_ret hm_str_append(hm_str* str, const char* sub_str, size_t sub_str_len);
+hm_str_ret hm_str_append_cstr(hm_str* str, const char* sub_str, size_t sub_str_len);
 
 /**
  * Append character in str
@@ -167,7 +177,7 @@ const char* hm_str_get(hm_str* str, size_t index);
 ```
 
 <details>
-<summary>try: append & get</summary>
+<summary>try: append cstr & get</summary>
 
 ```c
 #include <hm_str.h>
@@ -194,7 +204,7 @@ int main() {
 
     /* append */
     for (int i = 0; i < num; i++) {
-        hm_str_append(&str, strings[i], strlen(strings[i]));
+        hm_str_append_str(&str, strings[i], strlen(strings[i]));
     }
 
     /* print */
@@ -209,6 +219,92 @@ int main() {
 <summary>run result</summary>
 
 ```txt
+ABCDEFGHI
+BCDEFGHI
+CDEFGHI
+DEFGHI
+EFGHI
+FGHI
+GHI
+HI
+I
+```
+
+</details>
+
+</details>
+
+<details>
+<summary>try: append & get</summary>
+  
+<br>
+
+> The biggest difference between this function and  `hm_str_append_cstr()` is this function can **append itself**  
+
+```c
+#include <hm_str.h>
+
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
+const char* strings[] = {"ABC", "DEF", "GHI"};
+int num = sizeof(strings) / sizeof(char*);
+
+void print_str(hm_str* str) {
+    size_t len = hm_str_len(str);
+    /* get */
+    for (int i = 0; i < len; i++) {
+        const char* s = hm_str_get(str, i);
+        printf("%s\n", s);
+    }
+}
+
+int main() {
+    hm_str str;
+    hm_str_init(&str);
+
+    /* append */
+    for (int i = 0; i < num; i++) {
+        hm_str_append_str(&str, strings[i], strlen(strings[i]));
+    }
+
+    /* print */
+    print_str(&str);
+
+    /* append itself */
+    hm_str_append(&str, &str);
+
+    /* print */
+    print_str(&str);
+
+    hm_str_free(&str);
+    return 0;
+}
+```
+
+<details>
+<summary>run result</summary>
+
+```txt
+ABCDEFGHI
+BCDEFGHI
+CDEFGHI
+DEFGHI
+EFGHI
+FGHI
+GHI
+HI
+I
+ABCDEFGHIABCDEFGHI
+BCDEFGHIABCDEFGHI
+CDEFGHIABCDEFGHI
+DEFGHIABCDEFGHI
+EFGHIABCDEFGHI
+FGHIABCDEFGHI
+GHIABCDEFGHI
+HIABCDEFGHI
+IABCDEFGHI
 ABCDEFGHI
 BCDEFGHI
 CDEFGHI
@@ -313,7 +409,7 @@ int main() {
 
     /* append */
     for (int i = 0; i < num; i++) {
-        hm_str_append(&str, strings[i], strlen(strings[i]));
+        hm_str_append_cstr(&str, strings[i], strlen(strings[i]));
     }
 
     /* pop */
@@ -494,7 +590,7 @@ int main() {
 
     /* append */
     for (int i = 0; i < num; i++) {
-        hm_str_append(&str, strings[i], strlen(strings[i]));
+        hm_str_append_cstr(&str, strings[i], strlen(strings[i]));
     }
     printf("%s\n", hm_str_get(&str, 0));
     print_str_status(&str);
@@ -557,7 +653,7 @@ int main() {
 
     /* append */
     for (int i = 0; i < num; i++) {
-        hm_str_append(&str, strings[i], strlen(strings[i]));
+        hm_str_append_cstr(&str, strings[i], strlen(strings[i]));
     }
 
     /* str must be freed after use */

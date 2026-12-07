@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### Added
+- Add a new function of `hm_str` to append itself, the detail see [Str Document](./docs/hm_str.md#append)
+
+### Changed
+- **Refactor:** Rename the function name of `hm_str_append()`(now is append `hm_str`) to `hm_str_append_cstr()`
+
 ## [0.16.0] - 2026-09-30
 
 ### Changed

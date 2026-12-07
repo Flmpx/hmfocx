@@ -109,6 +109,46 @@ hm_str_ret hm_str_init_reserve(hm_str* str, size_t capacity) {
 }
 
 
+/**
+ * Append str in str
+ * 
+ * @note - Append itself is allowed
+ * 
+ * @return - Return `hm_str_ret_error` when append fail
+ * @return - Return `hm_str_ret_suc` when append success
+ */
+hm_str_ret hm_str_append(hm_str* str, hm_str* sub_str) {
+    assert(str != NULL);
+    assert(sub_str != NULL);
+
+    /* prevent overflow */
+    if (str->len > SIZE_MAX - sub_str->len) {
+        return hm_str_ret_error;
+    }
+
+    size_t need = str->len + sub_str->len;
+    if (need > str->capacity) {         // the all code block is invalid when need is `0`, so `need` > 0 when the code block is valid
+
+        /* prevent overflow */
+        if (str->capacity > SIZE_MAX / 2) {
+            return hm_str_ret_error;
+        }
+
+        size_t new_capacity = str->capacity * 2;
+        if (need > str->capacity * 2) {         // the `new_cpapcity` isn't be 0 even if the `str->cpacity` is 0
+            new_capacity = need;                
+        }
+        if (hm_str_fresh(str, new_capacity) != hm_str_ret_suc) {
+            return hm_str_ret_error;
+        }
+    }
+    memmove(str->val + str->len, sub_str->val, sub_str->len);
+    str->len = need;
+    str->val[str->len] = '\0';
+
+    return hm_str_ret_suc;
+}
+
 
 /**
  * Append string in str
@@ -121,7 +161,7 @@ hm_str_ret hm_str_init_reserve(hm_str* str, size_t capacity) {
  * @warning - Append itself is prohibited
  * @warning - The parameter `sub_str` shouldn't be `NULL`
  */
-hm_str_ret hm_str_append(hm_str* str, const char* sub_str, size_t sub_str_len) {
+hm_str_ret hm_str_append_cstr(hm_str* str, const char* sub_str, size_t sub_str_len) {
     assert(str != NULL);
     assert(sub_str != NULL);
 
