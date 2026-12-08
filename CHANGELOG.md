@@ -6,6 +6,9 @@
 
 ### Added
 - Add a new function of `hm_str` to append itself, the detail see [Str Document](./docs/hm_str.md#append)
+- Add cmp function for `hm_str`  
+    - `hm_str_cmp()`
+    - `hm_str_cmp_cstr()`
 
 ### Changed
 - **Refactor:** Rename the function name of `hm_str_append()`(now is append `hm_str`) to `hm_str_append_cstr()`

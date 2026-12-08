@@ -10,6 +10,7 @@
     - [Initialize](#init)
     - [Append](#append)
     - [Get](#get)
+    - [Cmp](#cmp)
     - [Pop](#pop)
     - [Shrink](#shrink)
     - [Clear](#clear)
@@ -373,6 +374,112 @@ L
 
 </details>
 <br><br><br>
+
+
+<a id = "cmp"></a>
+
+> **Cmp**
+
+```c
+/**
+ * Cmp str_1 and str_2
+ * 
+ * @return return **-1/0/1** when **str_1 <=> str_2**
+ */
+int hm_str_cmp(hm_str* str_1, hm_str* str_2);
+
+/**
+ * Cmp str_1 and str_2 with length
+ * 
+ * @return return **-1/0/1** when **str_1 <=> str_2**
+ */
+int hm_str_cmp_cstr(hm_str* str_1, const char* str_2, size_t str_2_len);
+```
+
+<details>
+<summary>try: cmp</summary>
+
+```c
+#include <hm_str.h>
+
+#include <string.h>
+
+int main() {
+    hm_str str1, str2;
+    hm_str_init(&str1);
+    hm_str_init(&str2);
+
+    /* append */
+    const char* string1 = "FLMPX", *string2 = "HHMM";
+    hm_str_append_cstr(&str1, string1, strlen(string1));
+    hm_str_append_cstr(&str2, string2, strlen(string2));
+
+    /* cmp */
+    int ret = hm_str_cmp(&str1, &str2);
+    
+    printf("%s %s %s\n", hm_str_get(&str1, 0),
+                         (ret == 0 ? "=" : (ret < 0 ? "<" : ">")),
+                         hm_str_get(&str2, 0));
+
+    hm_str_free(&str1);
+    hm_str_free(&str2);
+
+    return 0;
+}
+```
+
+<details>
+<summary>run result</summary>
+
+```txt
+FLMPX < HHMM
+```
+
+</details>
+
+</details>
+
+<details>
+<summary>try: cmp cstr</summary>
+
+```c
+#include <hm_str.h>
+
+#include <string.h>
+
+int main() {
+    hm_str str1;
+    hm_str_init(&str1);
+
+    /* append */
+    const char* string1 = "FLMPX", *str2 = "HHMM";
+    hm_str_append_cstr(&str1, string1, strlen(string1));
+
+    /* cmp */
+    int ret = hm_str_cmp_cstr(&str1, str2, strlen(str2));
+    
+    printf("%s %s %s\n", hm_str_get(&str1, 0),
+                         (ret == 0 ? "=" : (ret < 0 ? "<" : ">")),
+                         str2);
+
+    hm_str_free(&str1);
+
+    return 0;
+}
+```
+
+<details>
+<summary>run result</summary>
+
+```txt
+FLMPX < HHMM
+```
+
+</details>
+
+</details>
+<br><br><br>
+
 
 <a id = "pop"></a>
 

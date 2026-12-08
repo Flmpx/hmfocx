@@ -261,6 +261,94 @@ static void bt_append_self() {
     HM_TEST_COUNTER
 }
 
+static void bt_cmp_str_with_empty_ch() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | BOUNDARY | CMP STR WITH EMPTY CHARACTER");
+
+
+    hm_str str_1;
+    hm_str str_2;
+
+#define BT_CMP_STR_W_E_C_MACRO(s1, s2, expect, singal) \
+do {    \
+    size_t l_1 = (sizeof(s1) / sizeof(char)) - 1; \
+    size_t l_2 = (sizeof(s2) / sizeof(char)) - 1; \
+    hm_str_init(&str_1); \
+    hm_str_append_cstr(&str_1, s1, l_1); \
+    hm_str_init(&str_2); \
+    hm_str_append_cstr(&str_2, s2, l_2); \
+    check_res(hm_str_cmp(&str_1, &str_2) == expect , "" #s1 " should be " singal " " #s2 "", &fail_cnt, tag++); \
+    test_integrity(&str_1, &fail_cnt, tag++, l_1);  \
+    test_integrity(&str_2, &fail_cnt, tag++, l_2);  \
+    hm_str_free(&str_1); \
+    hm_str_free(&str_2); \
+} while (0);
+
+    BT_CMP_STR_W_E_C_MACRO("abc\0def", "abc\0deg", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("cd\0dd", "cd\0a\0a", 1, ">");
+    BT_CMP_STR_W_E_C_MACRO("abc\0", "abc\0\0", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("ab\0c", "ab\0c\0", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("ab\0c\0", "ab\0c", 1, ">");
+    BT_CMP_STR_W_E_C_MACRO("", "", 0, "=");
+    BT_CMP_STR_W_E_C_MACRO("", "\0", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("\0", "", 1, ">");
+    BT_CMP_STR_W_E_C_MACRO("\0\0", "\0\0\0", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("\0\0\0", "\0\0", 1, ">");
+    BT_CMP_STR_W_E_C_MACRO("\0abc", "\0abd", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("\0abd", "\0abc", 1, ">");
+    BT_CMP_STR_W_E_C_MACRO("a\0b", "b\0a", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("b\0a", "a\0b", 1, ">");
+    BT_CMP_STR_W_E_C_MACRO("ab", "ab\0c", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("ab\0c", "ab", 1, ">");
+    BT_CMP_STR_W_E_C_MACRO("aa\0sd\0\ndd", "ad\0ssd\0d\0\ndd", -1, "<");
+    BT_CMP_STR_W_E_C_MACRO("ad\0ssd\0d\0\ndd", "aa\0sd\0\ndd", 1, ">");
+    
+    print_end("STR | BOUNDARY | CMP STR WITH EMPTY CHARACTER", fail_cnt);
+    HM_TEST_COUNTER
+}
+
+static void bt_cmp_cstr_with_empty_ch() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | BOUNDARY | CMP CSTR WITH EMPTY CHARACTER");
+    
+    hm_str str;
+    
+#define BT_CMP_CSTR_W_E_C_MACRO(s1, s2, expect, singal) \
+do {    \
+    size_t l_1 = (sizeof(s1) / sizeof(char)) - 1; \
+    size_t l_2 = (sizeof(s2) / sizeof(char)) - 1; \
+    hm_str_init(&str); \
+    hm_str_append_cstr(&str, s1, l_1); \
+    check_res(hm_str_cmp_cstr(&str, s2, l_2) == expect , "" #s1 " should be " singal " " #s2 "", &fail_cnt, tag++); \
+    test_integrity(&str, &fail_cnt, tag++, l_1); \
+    hm_str_free(&str); \
+} while (0);
+    
+    BT_CMP_CSTR_W_E_C_MACRO("abc\0def", "abc\0deg", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("cd\0dd", "cd\0a\0a", 1, ">");
+    BT_CMP_CSTR_W_E_C_MACRO("abc\0", "abc\0\0", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("ab\0c", "ab\0c\0", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("ab\0c\0", "ab\0c", 1, ">");
+    BT_CMP_CSTR_W_E_C_MACRO("", "", 0, "=");
+    BT_CMP_CSTR_W_E_C_MACRO("", "\0", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("\0", "", 1, ">");
+    BT_CMP_CSTR_W_E_C_MACRO("\0\0", "\0\0\0", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("\0\0\0", "\0\0", 1, ">");
+    BT_CMP_CSTR_W_E_C_MACRO("\0abc", "\0abd", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("\0abd", "\0abc", 1, ">");
+    BT_CMP_CSTR_W_E_C_MACRO("a\0b", "b\0a", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("b\0a", "a\0b", 1, ">");
+    BT_CMP_CSTR_W_E_C_MACRO("ab", "ab\0c", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("ab\0c", "ab", 1, ">");
+    BT_CMP_CSTR_W_E_C_MACRO("aa\0sd\0\ndd", "ad\0ssd\0d\0\ndd", -1, "<");
+    BT_CMP_CSTR_W_E_C_MACRO("ad\0ssd\0d\0\ndd", "aa\0sd\0\ndd", 1, ">");
+    
+    print_end("STR | BOUNDARY | CMP CSTR WITH EMPTY CHARACTER", fail_cnt);
+    HM_TEST_COUNTER
+}
+
 
 void boundary_test() {
     bt_append_empty_str();
@@ -268,4 +356,6 @@ void boundary_test() {
     bt_append_empty_ch(); 
     bt_oper_empty_str();      
     bt_append_self();      
+    bt_cmp_cstr_with_empty_ch();
+    bt_cmp_str_with_empty_ch();
 }

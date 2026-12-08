@@ -394,7 +394,7 @@ static void ft_shrink_to_fit() {
     HM_TEST_COUNTER
 }
 
-void ft_append_ch() {
+static void ft_append_ch() {
     int fail_cnt = 0;
     int tag = 0;
     print_run("STR | FUNC | APPEND CHARACTER");
@@ -439,7 +439,7 @@ void ft_append_ch() {
 }
 
 
-void ft_append() {
+static void ft_append() {
     int fail_cnt = 0;
     int tag = 0;
     print_run("STR | FUNC | APPEND");
@@ -502,6 +502,69 @@ void ft_append() {
     HM_TEST_COUNTER
 }
 
+static void ft_cmp() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | FUNC | CMP");
+
+    const char* s1s[] = {"ABCD", "ACG", "THE LEGEND OF LUOXIAOHEI", "Flmpx", "XL", "LL", "HMFOCX"};
+    const int num = sizeof(s1s) / sizeof(const char*);
+
+    const char* s2s[] = {"CDEF", "ACG", "THE LEGEND OF LUOXIAOHEII", "FLMPX", "XL", "TT", "XCOFMH"};
+
+    for (int i = 0; i < num; i++) {
+        hm_str str_1;
+        hm_str_init(&str_1);
+        hm_str_append_cstr(&str_1, s1s[i], strlen(s1s[i]));
+        
+        hm_str str_2;
+        hm_str_init(&str_2);
+        hm_str_append_cstr(&str_2, s2s[i], strlen(s2s[i]));
+
+        int expect = strcmp(s1s[i], s2s[i]);
+        if (expect < 0) expect = -1;
+        else if (expect == 0) expect = 0;
+        else expect = 1;
+
+        check_res(hm_str_cmp(&str_1, &str_2) == expect, "the return value is different from strcmp", &fail_cnt, tag++);
+
+        hm_str_free(&str_1);
+        hm_str_free(&str_2);
+    }
+    
+    print_end("STR | FUNC | CMP", fail_cnt);
+    HM_TEST_COUNTER
+}
+
+static void ft_cmp_cstr() {
+    int fail_cnt = 0;
+    int tag = 0;
+    print_run("STR | FUNC | CMP CSTR");
+    
+    const char* s1s[] = {"ABCD", "ACG", "THE LEGEND OF LUOXIAOHEI", "Flmpx", "XL", "LL", "HMFOCX"};
+    const int num = sizeof(s1s) / sizeof(const char*);
+    
+    const char* s2s[] = {"CDEFG", "ACG", "THE LEGEND OF LUOXIAOHEII", "FlmpxFLMPX", "XL", "TT", "XCOFMH"};
+    
+    for (int i = 0; i < num; i++) {
+        hm_str str;
+        hm_str_init(&str);
+        hm_str_append_cstr(&str, s1s[i], strlen(s1s[i]));
+        
+        int expect = strcmp(s1s[i], s2s[i]);
+        if (expect < 0) expect = -1;
+        else if (expect == 0) expect = 0;
+        else expect = 1;
+
+        check_res(hm_str_cmp_cstr(&str, s2s[i], strlen(s2s[i])) == expect, "the return value is different from strcmp", &fail_cnt, tag++);
+    
+        hm_str_free(&str);
+    }
+    
+    print_end("STR | FUNC | CMP CSTR", fail_cnt);
+    HM_TEST_COUNTER
+}
+
 void function_test() {
     ft_init();
     ft_init_reserve();
@@ -514,4 +577,6 @@ void function_test() {
     ft_shrink_to_fit();  
     ft_append_ch();  
     ft_append();
+    ft_cmp_cstr();
+    ft_cmp();
 }

@@ -320,3 +320,36 @@ hm_str_ret hm_str_shrink_to_fit(hm_str* str) {
 
     return hm_str_fresh(str, str->len);
 }
+
+/**
+ * Cmp str_1 and str_2
+ * 
+ * @return - return `-1/0/1` when `str_1 <=> str_2`
+ */
+int hm_str_cmp(hm_str* str_1, hm_str* str_2) {
+    assert(str_1 != NULL);
+    assert(str_2 != NULL);
+    
+    return hm_str_cmp_cstr(str_1, str_2->val, str_2->len);
+}
+
+/**
+ * Cmp str_1 and str_2 with length
+ * 
+ * @return - return `-1/0/1` when `str_1 <=> str_2`
+ */
+int hm_str_cmp_cstr(hm_str* str_1, const char* str_2, size_t str_2_len) {
+    assert(str_1 != NULL);
+    assert(str_2 != NULL);
+
+    size_t str_1_len = str_1->len;
+    size_t m = (str_1_len < str_2_len ? str_1_len : str_2_len);
+
+    int ret = memcmp(str_1->val, str_2, m);
+
+    if (str_1_len == str_2_len || ret != 0) {
+        return ret == 0 ? 0 : (ret < 0 ? -1 : 1);
+    }
+
+    return str_1_len < str_2_len ? -1 : 1;
+}
