@@ -21,20 +21,22 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Configure CMake
+      working-directory: ${{github.workspace}}
       run: |
           cmake  \
-          -B ${{github.workspace}}/bin -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DCMAKE_C_COMPILER=gcc  \
+          -B ${{github.workspace}}/build -S . -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DCMAKE_C_COMPILER=gcc  \
           -DHMFOCX_BUILD_TEST=ON -DHMFOCX_${{matrix.CONTAINER}}_TEST=ON 
 
     - name: Build
+      working-directory: ${{github.workspace}}
       run: |
         CONTAINER="${{matrix.CONTAINER}}" container="${CONTAINER,,}"
         cmake  \
-        --build ${{github.workspace}}/bin  \
+        --build ${{github.workspace}}/build  \
         --target test_hm_${container} --config ${{env.BUILD_TYPE}}
 
     - name: Test [ ${{matrix.CONTAINER}} ]
-      working-directory: ${{github.workspace}}/bin
+      working-directory: ${{github.workspace}}/build
       run: |
           CONTAINER="${{matrix.CONTAINER}}" container="${CONTAINER,,}"
           ctest  \
