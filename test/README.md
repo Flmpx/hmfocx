@@ -1,24 +1,57 @@
 # Test Code Formatting
 
-## Introduction 
-This `README.md` will describe how to write tests for each container  
+> This `README.md` will describe how to write tests for each container  
 
-## **`CMakeLists.txt` Content**
 
-File Location: `test/{container}/`  
+## Test Content
+
+> Dir Location: `test/{container}/`  
+
+### Test Category
+
+> Test include `function`, `stress` and `boundary` tests, and they are stored in a separate c file    
+
+
+| Part    |  Func Name Format                   | File Location |
+| ------- | ----------------------------------- | ---------- |
+| `function test` | `ft_{main content of test}` | `test/{container}/src/ft_hm_{container}.c` |
+| `boundary test` | `bt_{main content of test}` | `test/{container}/src/bt_hm_{container}.c` |
+| `stress test`   | `st_{main content of test}` | `test/{container}/src/st_hm_{container}.c` |
+
+### Dir Tree
+
+```txt
+.
+├── src
+│   ├── ft_hm_{container}.c     # function test
+│   ├── bt_hm_{container}.c     # boundary test
+│   └── st_hm_{container}.c     # stress test
+├── test_hm_{container}.h   # public header file
+├── test_hm_{container}.c   # entrance file(main func) 
+└── CMakeLists.txt          # CML
+```
+
+### Basic Content Of Every File
+
+> This is a example of `hm_str`
+
+
+#### **CML**
+
 ```cmake
-
 cmake_minimum_required(VERSION 3.28.3)
 
 # Set the target container name that will be test, format: hm_{container}
 # And use this variable to reduce repetitive container's name 
-set(HM_TARGET hm_list)                  
+set(HM_TARGET hm_str)                  
 
 project(test_${HM_TARGET})              # project name, use the HM_TARGET to replace
 
-set(hm_test test_${HM_TARGET}.c)                     # test file
+set(hm_test ${CMAKE_CURRENT_SOURCE_DIR}/test_${HM_TARGET}.c)                     # test file
+file(GLOB hm_fbs_test "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c")  # function, boundary and stress test file
 
-set(hm_test_tool ../hm_test_tool.c)              # some useful tools for each test part, such as printing test information, cmp and hash
+
+set(hm_test_tool ${CMAKE_CURRENT_SOURCE_DIR}/../hm_test_tool.c)              # some useful tools for each test part, such as printing test information, cmp and hash
 
 # The output path of executable in remote and local test is the same -- `bin/`
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
@@ -28,113 +61,105 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
 set(CMAKE_BUILD_TYPE Debug)
 
 # build use test file and tool file
-add_executable(test_${HM_TARGET} ${hm_test} ${hm_test_tool})
+add_executable(test_${HM_TARGET} ${hm_test} ${hm_test_tool} ${hm_fbs_test})
 
 target_link_libraries(test_${HM_TARGET} PRIVATE hmfocx)     # use hmfocx library directly
 
 add_test(NAME test_${HM_TARGET} COMMAND test_${HM_TARGET})
-
-```
-And you should add a container's name in the root `CMakeLists.txt`, see following code  
-Also, you should add it in a file for remote test -- `.github/workflows/cmake-single-platform.yml`  
-```cmake
-# `MAP` is other container's test 
-# `LIST` is the new test
-set(
-CONTAINERS 
-"MAP" "LIST"
-)
 ```
 
-
-
-## `test_${container}.c` Content
-
-File Location: `test/{container}/`  
-
-**This is an example** using the `hm_list` test  
-
-### Test Category
-
-Tests include `functional`, `stress` and `boundary` tests  
-
-
-| Part    |  Name Format                             |
-| ------- | ---------------------------------- |
-| `functional test` | `test_{container}_{main content of test}` |
-| `boundary test` | `test_{main content of test}`  |
-| `stress test` | `test_{container}_{main content of test}_stress` | 
+#### **Header File**
 
 ```c
-#include <hm_list.h>
+#ifndef TEST_HM_STR_H
+#define TEST_HM_STR_H
+
 #include "../hm_test_tool.h"
 
+#include <hm_str.h>
+
 /* This variable can record the total number of failures and it can be used as a return value to check whether the test passed */
-int all_failure_num = 0;
+extern int all_failure_num;
 
 /* use a macro to replace the repetitive code  */
 #define HM_TEST_COUNTER \
     all_failure_num += fail_cnt;
 
 
-/* every test function ... */
+extern void function_test();
+extern void boundary_test();
+extern void stress_test();
 
-void function_test() {
-    test_list_init();                               printf("\n");
-    /* You should add `printf("\n");` after each test function call */
-    /* and more ... */
-}
+#endif
+```
 
-void boundary_test() {
-    test_empty_list_oper();                         printf("\n");
-    /* and more ... */
-}
+#### **Entrance File(main func)**
 
-void stress_test() {
-    test_list_insert_tail_stress();                 printf("\n");
-    /* and more ... */
-}
+```c
+#include "test_hm_str.h"
+
+int all_failure_num = 0;
 
 int main()
 {
-    /* Group the test roughly */
     function_test();
     boundary_test();
     stress_test();
-    
+
     return all_failure_num;
 }
-
-
 ```
 
-### The Content Of Every Test Function(`test_${container}.c`)
+#### **Test File**
+
+Each inner test func should be **static**  
+
+```c
+#include "../test_hm_str.h"
+
+#include <string.h>
+#include <stdlib.h>
+
+
+static void ft_init() {
+    
+}
+
+static void ft_init_reserve() {
+
+}
+
+void function_test() {
+    ft_init();
+    ft_init_reserve();
+}
+```
 
 The format of `HEAD INFO` -- `{Container} | {TYPE OF TEST} | {TEST CONTENT} | {OTHER INFO}`    
 
-The following code is an example  
 ```c
-void test_list_insert_head() {
+void test_str_init() {
     int fail_cnt = 0;   // record the total number of failures of this part
     int tag = 0;
-    print_run("LIST | FUNC | INSERT HEAD | TYPE: [INT]");           // **START Block**
+    print_run("STR | FUNC | INIT");           /** START BLOCK **/
     
     
     int fail = 0;
     
-    /* some test ... */
+    /* Some Test */
     
-    /* **CHECK** */
+    /*** CHECK ***/
     check_res(fail == 0, "some deail information of faillure", &fail_cnt, tag++);
     
     
     
-    print_end("LIST | FUNC | INSERT HEAD | TYPE: [INT]", fail_cnt);     // **END Block**
+    print_end("STR | FUNC | INIT", fail_cnt);     /** END BLOCK **/
     HM_TEST_COUNTER         // recode the all failure number
-    
 }
 ```
-You should use `print_run_time()` to print information in `stress test`, or use `print_speed_vs()` to print the speed comparsion result with other container in the equal scale  
+
+You should use `print_run_time()` to print information in `stress test`, or use `print_speed_vs()` to print the speed comparsion result with other container in the equal scale    
+
 ```c
 
 void print_run_time("INSERT", start, end, nums[i], nums[i]);
@@ -155,7 +180,7 @@ Some brief information about important and auxiliary functions, some parameters 
 | `print_run_time()` | prints `cost time` and `speed` according to the passed-in parameters |
 | `print_speed_vs()` | prints `cost time` and `speed`  for each set of passed-in parameters <br> Also, `compare them` |
 
-## How to run test
+## How To Run Test
 
 Go back to root dirctory of this project  
 You should to kown these option(**HMFOCX_{CONTAINER}_TEST**) for building use cmake  
@@ -175,10 +200,10 @@ You should to kown these option(**HMFOCX_{CONTAINER}_TEST**) for building use cm
 
 And `HMFOCX_BUILD_TEST` is the main option to start test build   
 
-For example, run next command when run list test  
+For example, run next command when run str test  
 
 ```shell
-cmake -B build -S . -DHMFOCX_BUILD_TEST=ON -DHMFOCX_LIST_TEST=ON
+cmake -B build -S . -DHMFOCX_BUILD_TEST=ON -DHMFOCX_STR_TEST=ON
 
 cmake --build build 
 
@@ -191,4 +216,4 @@ cd build && ctest -V
 >  [!Tip]
 >  - You can delete some test group if you think some test is unnecessary, such as `hm_stack` doesn't rellay need stress test
 >  - You can add some test group if you think some test is needed
->  - The number of blank lines below of **End Block** (`int fail_cnt = 0;` & `int tag = 0;` & `print_run()` ) and above of **Start Block** ( `print_end()` & `HM_TEST_COUNTER` ) must be greater than `0`
+>  - The number of blank lines below of **START BLOCK** (`int fail_cnt = 0;` & `int tag = 0;` & `print_run()` ) and above of **END BLOCK** ( `print_end()` & `HM_TEST_COUNTER` ) must be greater than `0`
