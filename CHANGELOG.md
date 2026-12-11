@@ -12,6 +12,7 @@
 
 ### Changed
 - **Refactor:** Rename the function name of `hm_str_append()`(now is append `hm_str`) to `hm_str_append_cstr()`
+- The return type of `hm_str_get()` from `const char*` to `char*`. In that case, you can change the character of `hm_str` 
 
 ## [0.16.0] - 2026-09-30
 

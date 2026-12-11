@@ -171,10 +171,8 @@ hm_str_ret hm_str_append_ch(hm_str* str, char ch);
  * @note **Index**  must be >= **0**, and <= **the len of str**
  * 
  * @return Return **NULL** when **index** is out of bounds
- * 
- * @warning Change the string is prohibited
  */
-const char* hm_str_get(hm_str* str, size_t index);
+char* hm_str_get(hm_str* str, size_t index);
 ```
 
 <details>
@@ -205,7 +203,7 @@ int main() {
 
     /* append */
     for (int i = 0; i < num; i++) {
-        hm_str_append_str(&str, strings[i], strlen(strings[i]));
+        hm_str_append_cstr(&str, strings[i], strlen(strings[i]));
     }
 
     /* print */
@@ -267,7 +265,7 @@ int main() {
 
     /* append */
     for (int i = 0; i < num; i++) {
-        hm_str_append_str(&str, strings[i], strlen(strings[i]));
+        hm_str_append_cstr(&str, strings[i], strlen(strings[i]));
     }
 
     /* print */

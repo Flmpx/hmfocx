@@ -65,7 +65,7 @@ extern hm_str_ret hm_str_append_ch(hm_str* str, char ch);
  * Get
  */
 
-extern const char* hm_str_get(hm_str* str, size_t index);
+extern char* hm_str_get(hm_str* str, size_t index);
 
 /**
  * Cmp

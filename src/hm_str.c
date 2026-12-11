@@ -235,17 +235,15 @@ hm_str_ret hm_str_append_ch(hm_str* str, char ch) {
  * @note - `Index`  must be >= `0`, and <= `the len of str`
  * 
  * @return - Return `NULL` when `index` is out of bounds
- * 
- * @warning - Change the string is prohibited
  */
-const char* hm_str_get(hm_str* str, size_t index) {
+char* hm_str_get(hm_str* str, size_t index) {
     assert(str != NULL);
 
     if (index > str->len) {
         return NULL;
     }
 
-    return (const char*)(str->val + index);
+    return str->val + index;
 }
 
 
