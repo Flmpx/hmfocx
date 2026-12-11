@@ -10,7 +10,7 @@
 #include <string.h>
 
 
-size_t hm_list_size(hm_list* list) {
+size_t hm_list_size(const hm_list* list) {
     assert(list != NULL);
 
     return list->size;

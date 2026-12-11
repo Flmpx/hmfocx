@@ -10,13 +10,13 @@
 #include <string.h>
 
 
-size_t hm_queue_size(hm_queue* queue) {
+size_t hm_queue_size(const hm_queue* queue) {
     assert(queue != NULL);
 
     return queue->size;
 }
 
-size_t hm_queue_capacity(hm_queue* queue) {
+size_t hm_queue_capacity(const hm_queue* queue) {
     assert(queue != NULL);
 
     return queue->capacity;
@@ -81,7 +81,7 @@ hm_queue_ret hm_queue_init_dynamic_grow(hm_queue* queue, size_t start_capacity, 
 /**
  * Check if the queue is full
  */
-bool hm_queue_is_full(hm_queue* queue) {
+bool hm_queue_is_full(const hm_queue* queue) {
     assert(queue != NULL);
 
     return !(queue->dynamic_grow) && queue->size >= queue->capacity;
@@ -92,7 +92,7 @@ bool hm_queue_is_full(hm_queue* queue) {
 /**
  * Check if the queue is empty
  */
-bool hm_queue_is_empty(hm_queue* queue) {
+bool hm_queue_is_empty(const hm_queue* queue) {
     assert(queue != NULL);
 
     return queue->size == 0;

@@ -45,15 +45,15 @@
 
 > **Small Functions**
 ```c
-size_t hm_set_size(hm_set* set);
-size_t hm_set_len(hm_set* set);
+size_t hm_set_size(const hm_set* set);
+size_t hm_set_len(const hm_set* set);
 
 /**
  * Get the load factor of the set 
  * 
  * @return Return a **negative number** when the length of the set is **0**
  */
-double hm_set_get_load_factor(hm_set* set);
+double hm_set_get_load_factor(const hm_set* set);
 ```
 <br><br><br>
 
@@ -173,7 +173,7 @@ hm_set_ret hm_set_insert(hm_set* set, void* key);
  * 
  * @warning Change key is prohibited
  */
-hm_set_entry hm_set_get(hm_set* set, void* key);
+hm_set_entry hm_set_get(hm_set* set, const void* key);
 ```
 <details>
 <summary>try: insert & get</summary>
@@ -280,7 +280,7 @@ int main()
  * 
  * @return Return **(hm_set_entry){NULL}** when key is not existed in set
  */
-hm_set_entry hm_set_pop(hm_set* set, void* key);
+hm_set_entry hm_set_pop(hm_set* set, const void* key);
 ```
 
 <details>
@@ -394,7 +394,7 @@ pop entry:
  * @return Return **hm_set_ret_suc** when delete success
  * @return Return **hm_set_ret_none** when key is not existed in set
  */
-hm_set_ret hm_set_del(hm_set* set, void* key);
+hm_set_ret hm_set_del(hm_set* set, const void* key);
 ```
 <details>
 <summary>try: del</summary>

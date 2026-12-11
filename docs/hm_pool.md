@@ -44,12 +44,12 @@
 /**
  * Get the number of pages in the given memory pool
  */
-size_t hm_pool_get_pages(hm_pool* pool);
+size_t hm_pool_get_pages(const hm_pool* pool);
 
 /**
  * Get the theoretical number of bytes per page in the memory pool
  */
-size_t hm_pool_get_bytes_per_page(hm_pool* pool);
+size_t hm_pool_get_bytes_per_page(const hm_pool* pool);
 ```
 <br><br><br>
 

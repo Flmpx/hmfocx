@@ -60,7 +60,7 @@ typedef struct hm_list_iter {
  * Some simple functions
  */
 
-extern size_t hm_list_size(hm_list* list);
+extern size_t hm_list_size(const hm_list* list);
 
 
 /**

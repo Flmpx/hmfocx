@@ -13,13 +13,13 @@
 
 
 
-size_t hm_str_len(hm_str* str) {
+size_t hm_str_len(const hm_str* str) {
     assert(str != NULL);
 
     return str->len;
 }
 
-size_t hm_str_capacity(hm_str* str) {
+size_t hm_str_capacity(const hm_str* str) {
     assert(str != NULL);
 
     return str->capacity;
@@ -117,7 +117,7 @@ hm_str_ret hm_str_init_reserve(hm_str* str, size_t capacity) {
  * @return - Return `hm_str_ret_error` when append fail
  * @return - Return `hm_str_ret_suc` when append success
  */
-hm_str_ret hm_str_append(hm_str* str, hm_str* sub_str) {
+hm_str_ret hm_str_append(hm_str* str, const hm_str* sub_str) {
     assert(str != NULL);
     assert(sub_str != NULL);
 
@@ -324,7 +324,7 @@ hm_str_ret hm_str_shrink_to_fit(hm_str* str) {
  * 
  * @return - return `-1/0/1` when `str_1 <=> str_2`
  */
-int hm_str_cmp(hm_str* str_1, hm_str* str_2) {
+int hm_str_cmp(const hm_str* str_1, const hm_str* str_2) {
     assert(str_1 != NULL);
     assert(str_2 != NULL);
     
@@ -336,7 +336,7 @@ int hm_str_cmp(hm_str* str_1, hm_str* str_2) {
  * 
  * @return - return `-1/0/1` when `str_1 <=> str_2`
  */
-int hm_str_cmp_cstr(hm_str* str_1, const char* str_2, size_t str_2_len) {
+int hm_str_cmp_cstr(const hm_str* str_1, const char* str_2, size_t str_2_len) {
     assert(str_1 != NULL);
     assert(str_2 != NULL);
 

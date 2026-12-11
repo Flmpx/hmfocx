@@ -13,6 +13,12 @@
 ### Changed
 - **Refactor:** Rename the function name of `hm_str_append()`(now is append `hm_str`) to `hm_str_append_cstr()`
 - The return type of `hm_str_get()` from `const char*` to `char*`. In that case, you can change the character of `hm_str` 
+- Add `const` for some parameter(pointer) of some func that can't change this parameter 
+    - all small funciont of container
+    - `judge` func of `hm_heap` `hm_queue` `hm_stack` `hm_arr`
+    - `cmp` and `append` func's `sub_str` parameter of `hm_str`
+    - `get`, `pop`, and `del` func's `key` parameter of `hm_map` and `hm_set`
+    
 
 ## [0.16.0] - 2026-09-30
 

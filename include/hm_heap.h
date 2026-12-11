@@ -45,8 +45,8 @@ typedef struct hm_heap {
  * Simple functions
  */
 
-extern size_t hm_heap_size(hm_heap* heap);
-extern size_t hm_heap_capacity(hm_heap* heap);
+extern size_t hm_heap_size(const hm_heap* heap);
+extern size_t hm_heap_capacity(const hm_heap* heap);
 
 /**
  * Initialize
@@ -60,8 +60,8 @@ extern hm_heap_ret hm_heap_init_dynamic_grow(hm_heap* heap, size_t start_capacit
  * Judge
  */
 
-extern bool hm_heap_is_full(hm_heap* heap);
-extern bool hm_heap_is_empty(hm_heap* heap);
+extern bool hm_heap_is_full(const hm_heap* heap);
+extern bool hm_heap_is_empty(const hm_heap* heap);
 
 /**
  * Basic function

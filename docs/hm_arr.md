@@ -46,8 +46,8 @@
 > **Small Functions**
 
 ```c
-size_t hm_arr_size(hm_arr* arr);
-size_t hm_arr_capacity(hm_arr* arr);
+size_t hm_arr_size(const hm_arr* arr);
+size_t hm_arr_capacity(const hm_arr* arr);
 ```
 
 <br><br><br>
@@ -601,12 +601,12 @@ pop val: 4
 /**
  * Check if the arr is full
  */
-bool hm_arr_is_full(hm_arr* arr);
+bool hm_arr_is_full(const hm_arr* arr);
 
 /**
  * Check if the arr is empty
  */
-bool hm_arr_is_empty(hm_arr* arr);
+bool hm_arr_is_empty(const hm_arr* arr);
 ```
 
 <details>

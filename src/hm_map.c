@@ -8,13 +8,13 @@
 #include <assert.h>
 #include <string.h>
 
-size_t hm_map_size(hm_map* map) {
+size_t hm_map_size(const hm_map* map) {
     assert(map != NULL);
 
     return map->size;
 }
 
-size_t hm_map_len(hm_map* map) {
+size_t hm_map_len(const hm_map* map) {
     assert(map != NULL);
 
     return map->len;
@@ -333,7 +333,7 @@ hm_map_ret hm_map_init_reserve(hm_map* map, hm_hash hash_key, hm_cmp cmp_key, hm
  * 
  * @return - Return `invalid_index(SIZE_MAX)` when key is not existed in map
  */
-static size_t hm_map_get_index(hm_map* map, void* key) {
+static size_t hm_map_get_index(hm_map* map, const void* key) {
     assert(map != NULL);
 
     size_t s = map->size, l = map->len;
@@ -377,7 +377,7 @@ static size_t hm_map_get_index(hm_map* map, void* key) {
  * 
  * @warning - Change the pointer of key or itself is prohibited
  */
-hm_map_entry* hm_map_get_entry(hm_map* map, void* key) {
+hm_map_entry* hm_map_get_entry(hm_map* map, const void* key) {
     assert(map != NULL);
 
     size_t s = map->size, l = map->len;
@@ -404,7 +404,7 @@ hm_map_entry* hm_map_get_entry(hm_map* map, void* key) {
  * 
  * @warning - Change key is prohibited
  */
-hm_map_entry hm_map_get(hm_map* map, void* key) {
+hm_map_entry hm_map_get(hm_map* map, const void* key) {
     assert(map != NULL);
 
     hm_map_entry* e = hm_map_get_entry(map, key);
@@ -424,7 +424,7 @@ hm_map_entry hm_map_get(hm_map* map, void* key) {
  * 
  * @return - Return `(hm_map_entry){NULL, NULL}` when key is not existed in map
  */
-hm_map_entry hm_map_pop(hm_map* map, void* key) {
+hm_map_entry hm_map_pop(hm_map* map, const void* key) {
     assert(map != NULL);
 
     size_t s = map->size, l = map->len;
@@ -449,7 +449,7 @@ hm_map_entry hm_map_pop(hm_map* map, void* key) {
  * @return - Return `hm_map_ret_suc` when delete success
  * @return - Return `hm_map_ret_none` when key is not existed in map
  */
-hm_map_ret hm_map_del(hm_map* map, void* key) {
+hm_map_ret hm_map_del(hm_map* map, const void* key) {
     assert(map != NULL);
 
     size_t s = map->size, l = map->len;
@@ -632,7 +632,7 @@ void hm_map_iter_move_next(hm_map_iter* iter) {
  * 
  * @return - Return a `negative number` when the length of the map is `0`
  */
-double hm_map_get_load_factor(hm_map* map) {
+double hm_map_get_load_factor(const hm_map* map) {
     assert(map != NULL);
 
     if (map->len) {

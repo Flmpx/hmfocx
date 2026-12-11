@@ -8,13 +8,13 @@
 #include <assert.h>
 #include <string.h>
 
-size_t hm_heap_size(hm_heap* heap) {
+size_t hm_heap_size(const hm_heap* heap) {
     assert(heap != NULL);
 
     return heap->size;
 }
 
-size_t hm_heap_capacity(hm_heap* heap) {
+size_t hm_heap_capacity(const hm_heap* heap) {
     assert(heap != NULL);
 
     return heap->capacity;
@@ -83,7 +83,7 @@ hm_heap_ret hm_heap_init_dynamic_grow(hm_heap* heap, size_t start_capacity, hm_f
 /**
  * Check if the heap is full
  */
-bool hm_heap_is_full(hm_heap* heap) {
+bool hm_heap_is_full(const hm_heap* heap) {
     assert(heap != NULL);
 
     return !(heap->dynamic_grow) && heap->size >= heap->capacity;
@@ -92,7 +92,7 @@ bool hm_heap_is_full(hm_heap* heap) {
 /**
  * Check if the heap is empty
  */
-bool hm_heap_is_empty(hm_heap* heap) {
+bool hm_heap_is_empty(const hm_heap* heap) {
     assert(heap != NULL);
 
     return heap->size == 0;

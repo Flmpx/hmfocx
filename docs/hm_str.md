@@ -49,8 +49,8 @@
 > **Small Functions**
 
 ```c
-size_t hm_str_len(hm_str* str);
-size_t hm_str_capacity(hm_str* str);
+size_t hm_str_len(const hm_str* str);
+size_t hm_str_capacity(const hm_str* str);
 ```
 <br><br><br>
 
@@ -136,7 +136,7 @@ len: 0, capacity: 1314
  * @return Return **hm_str_ret_error** when append fail
  * @return Return **hm_str_ret_suc** when append success
  */
-hm_str_ret hm_str_append(hm_str* str, hm_str* sub_str);
+hm_str_ret hm_str_append(hm_str* str, const hm_str* sub_str);
 
 /**
  * Append string in str
@@ -384,14 +384,14 @@ L
  * 
  * @return return **-1/0/1** when **str_1 <=> str_2**
  */
-int hm_str_cmp(hm_str* str_1, hm_str* str_2);
+int hm_str_cmp(const hm_str* str_1, const hm_str* str_2);
 
 /**
  * Cmp str_1 and str_2 with length
  * 
  * @return return **-1/0/1** when **str_1 <=> str_2**
  */
-int hm_str_cmp_cstr(hm_str* str_1, const char* str_2, size_t str_2_len);
+int hm_str_cmp_cstr(const hm_str* str_1, const char* str_2, size_t str_2_len);
 ```
 
 <details>

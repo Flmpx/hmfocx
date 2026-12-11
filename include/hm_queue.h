@@ -47,8 +47,8 @@ typedef struct hm_queue {
  * Simple functions
  */
 
-extern size_t hm_queue_size(hm_queue* queue);
-extern size_t hm_queue_capacity(hm_queue* queue);
+extern size_t hm_queue_size(const hm_queue* queue);
+extern size_t hm_queue_capacity(const hm_queue* queue);
 
 
 
@@ -64,8 +64,8 @@ extern hm_queue_ret hm_queue_init_dynamic_grow(hm_queue* queue, size_t start_cap
  * Judge
  */
 
-extern bool hm_queue_is_full(hm_queue* queue);
-extern bool hm_queue_is_empty(hm_queue* queue);
+extern bool hm_queue_is_full(const hm_queue* queue);
+extern bool hm_queue_is_empty(const hm_queue* queue);
 
 
 /**

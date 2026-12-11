@@ -76,9 +76,9 @@ typedef struct hm_set_iter {
  * Some simple functions
  */
 
-extern size_t hm_set_size(hm_set* set);
-extern size_t hm_set_len(hm_set* set);
-extern double hm_set_get_load_factor(hm_set* set);
+extern size_t hm_set_size(const hm_set* set);
+extern size_t hm_set_len(const hm_set* set);
+extern double hm_set_get_load_factor(const hm_set* set);
 
 
 /**
@@ -98,21 +98,21 @@ extern hm_set_ret hm_set_insert(hm_set* set, void* key);
  * Get
  */
 
-extern hm_set_entry hm_set_get(hm_set* set, void* key);
+extern hm_set_entry hm_set_get(hm_set* set, const void* key);
 
 
 /**
  * Pop
  */
 
-extern hm_set_entry hm_set_pop(hm_set* set, void* key);
+extern hm_set_entry hm_set_pop(hm_set* set, const void* key);
 
 
 /**
  * Del
  */
 
-extern hm_set_ret hm_set_del(hm_set* set, void* key);
+extern hm_set_ret hm_set_del(hm_set* set, const void* key);
 
 
 /**

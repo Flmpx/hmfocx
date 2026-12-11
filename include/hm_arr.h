@@ -44,8 +44,8 @@ typedef struct hm_arr {
  * Small Functions
  */
 
-extern size_t hm_arr_size(hm_arr* arr);
-extern size_t hm_arr_capacity(hm_arr* arr);
+extern size_t hm_arr_size(const hm_arr* arr);
+extern size_t hm_arr_capacity(const hm_arr* arr);
 
 
 /**
@@ -60,8 +60,8 @@ extern hm_arr_ret hm_arr_init_dynamic_grow(hm_arr* arr, size_t start_capacity, h
  * Judge
  */
 
-extern bool hm_arr_is_full(hm_arr* arr);
-extern bool hm_arr_is_empty(hm_arr* arr);
+extern bool hm_arr_is_full(const hm_arr* arr);
+extern bool hm_arr_is_empty(const hm_arr* arr);
 
 /**
  * Insert

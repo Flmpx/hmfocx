@@ -14,13 +14,13 @@
     #include <hm_heap.h>
 #endif
 
-size_t hm_arr_size(hm_arr* arr) {
+size_t hm_arr_size(const hm_arr* arr) {
     assert(arr != NULL);
 
     return arr->size;
 }
 
-size_t hm_arr_capacity(hm_arr* arr) {
+size_t hm_arr_capacity(const hm_arr* arr) {
     assert(arr != NULL);
 
     return arr->capacity;
@@ -82,7 +82,7 @@ hm_arr_ret hm_arr_init_dynamic_grow(hm_arr* arr, size_t start_capacity, hm_free 
 /**
  * Check if the arr is full
  */
-bool hm_arr_is_full(hm_arr* arr) {
+bool hm_arr_is_full(const hm_arr* arr) {
     assert(arr != NULL);
 
     return !(arr->dynamic_grow) && arr->size >= arr->capacity;
@@ -91,7 +91,7 @@ bool hm_arr_is_full(hm_arr* arr) {
 /**
  * Check if the arr is empty
  */
-bool hm_arr_is_empty(hm_arr* arr) {
+bool hm_arr_is_empty(const hm_arr* arr) {
     assert(arr != NULL);
 
     return arr->size == 0;

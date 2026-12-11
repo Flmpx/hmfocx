@@ -10,13 +10,13 @@
 #include <assert.h>
 #include <string.h>
 
-size_t hm_stack_size(hm_stack* stack) {
+size_t hm_stack_size(const hm_stack* stack) {
     assert(stack != NULL);
 
     return stack->top;
 }
 
-size_t hm_stack_capacity(hm_stack* stack) {
+size_t hm_stack_capacity(const hm_stack* stack) {
     assert(stack != NULL);
 
     return stack->capacity;
@@ -82,7 +82,7 @@ hm_stack_ret hm_stack_init_dynamic_grow(hm_stack* stack, size_t start_capacity, 
 /**
  * Check if the stack is full
  */
-bool hm_stack_is_full(hm_stack* stack) {
+bool hm_stack_is_full(const hm_stack* stack) {
     assert(stack != NULL);
 
     return !(stack->dynamic_grow) && stack->top >= stack->capacity;
@@ -91,7 +91,7 @@ bool hm_stack_is_full(hm_stack* stack) {
 /**
  * Check if the stack is empty
  */
-bool hm_stack_is_empty(hm_stack* stack) {
+bool hm_stack_is_empty(const hm_stack* stack) {
     assert(stack != NULL);
 
     return stack->top == 0;

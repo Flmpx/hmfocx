@@ -52,8 +52,8 @@
 > **Small Functions**
 
 ```c
-size_t hm_heap_size(hm_heap* heap);
-size_t hm_heap_capacity(hm_heap* heap);
+size_t hm_heap_size(const hm_heap* heap);
+size_t hm_heap_capacity(const hm_heap* heap);
 ```
 <br><br><br>
 
@@ -237,12 +237,12 @@ int main()
 /**
  * Check if the heap is full
  */
-bool hm_heap_is_full(hm_heap* heap);
+bool hm_heap_is_full(const hm_heap* heap);
 
 /**
  * Check if the heap is empty
  */
-bool hm_heap_is_empty(hm_heap* heap);
+bool hm_heap_is_empty(const hm_heap* heap);
 ```
 <details>
 <summary>try: judge</summary>

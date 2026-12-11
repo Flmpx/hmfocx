@@ -46,15 +46,15 @@
 
 > **Small Functions**
 ```c
-size_t hm_map_size(hm_map* map);
-size_t hm_map_len(hm_map* map);
+size_t hm_map_size(const hm_map* map);
+size_t hm_map_len(const hm_map* map);
 
 /**
  * Get the load factor of the map 
  * 
  * @return Return a **negative number** when the length of the map is **0**
  */
-double hm_map_get_load_factor(hm_map* map);
+double hm_map_get_load_factor(const hm_map* map);
 ```
 <br><br><br>
 
@@ -176,7 +176,7 @@ hm_map_ret hm_map_insert(hm_map* map, void* key, void* val);
  * 
  * @warning Change key is prohibited
  */
-hm_map_entry hm_map_get(hm_map* map, void* key);
+hm_map_entry hm_map_get(hm_map* map, const void* key);
 
 /**
  * Get a pointer to the entry in the map
@@ -189,7 +189,7 @@ hm_map_entry hm_map_get(hm_map* map, void* key);
  * 
  * @warning Change the pointer of key or itself is prohibited
  */
-hm_map_entry* hm_map_get_entry(hm_map* map, void* key);
+hm_map_entry* hm_map_get_entry(hm_map* map, const void* key);
 ```
 
 
@@ -433,7 +433,7 @@ int main()
  * 
  * @return Return **(hm_map_entry){NULL, NULL}** when key is not existed in map
  */
-hm_map_entry hm_map_pop(hm_map* map, void* key);
+hm_map_entry hm_map_pop(hm_map* map, const void* key);
 ```
 
 <details>
@@ -550,7 +550,7 @@ pop entry:
  * @return Return **hm_map_ret_suc** when delete success
  * @return Return **hm_map_ret_none** when key is not existed in map
  */
-hm_map_ret hm_map_del(hm_map* map, void* key);
+hm_map_ret hm_map_del(hm_map* map, const void* key);
 ```
 <details>
 <summary>try: del</summary>

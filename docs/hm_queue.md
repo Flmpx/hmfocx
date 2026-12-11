@@ -48,8 +48,8 @@
 
 > **Small Functions**
 ```c
-size_t hm_queue_size(hm_queue* queue);
-size_t hm_queue_capacity(hm_queue* queue);
+size_t hm_queue_size(const hm_queue* queue);
+size_t hm_queue_capacity(const hm_queue* queue);
 ```
 <br><br><br>
 
@@ -212,12 +212,12 @@ int main()
 /**
  * Check if the queue is full
  */
-bool hm_queue_is_full(hm_queue* queue);
+bool hm_queue_is_full(const hm_queue* queue);
 
 /**
  * Check if the queue is empty
  */
-bool hm_queue_is_empty(hm_queue* queue);
+bool hm_queue_is_empty(const hm_queue* queue);
 ```
 <details>
 <summary>try: judge</summary>

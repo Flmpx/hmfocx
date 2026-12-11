@@ -78,9 +78,9 @@ typedef struct hm_map_iter {
  * Some simple functions
  */
 
-extern size_t hm_map_size(hm_map* map);
-extern size_t hm_map_len(hm_map* map);
-extern double hm_map_get_load_factor(hm_map* map);
+extern size_t hm_map_size(const hm_map* map);
+extern size_t hm_map_len(const hm_map* map);
+extern double hm_map_get_load_factor(const hm_map* map);
 
 
 /**
@@ -102,22 +102,22 @@ extern hm_map_ret hm_map_insert(hm_map* map, void* key, void* val);
  * Get
  */
 
-extern hm_map_entry hm_map_get(hm_map* map, void* key);
-extern hm_map_entry* hm_map_get_entry(hm_map* map, void* key);
+extern hm_map_entry hm_map_get(hm_map* map, const void* key);
+extern hm_map_entry* hm_map_get_entry(hm_map* map, const void* key);
 
 
 /**
  * Pop
  */
 
-extern hm_map_entry hm_map_pop(hm_map* map, void* key);
+extern hm_map_entry hm_map_pop(hm_map* map, const void* key);
 
 
 /**
  * Del
  */
 
-extern hm_map_ret hm_map_del(hm_map* map, void* key);
+extern hm_map_ret hm_map_del(hm_map* map, const void* key);
 
 
 /**

@@ -9,13 +9,13 @@
 #include <string.h>
 
 
-size_t hm_set_size(hm_set* set) {
+size_t hm_set_size(const hm_set* set) {
     assert(set != NULL);
 
     return set->size;
 }
 
-size_t hm_set_len(hm_set* set) {
+size_t hm_set_len(const hm_set* set) {
     assert(set != NULL);
 
     return set->len;
@@ -331,7 +331,7 @@ hm_set_ret hm_set_init_reserve(hm_set* set, hm_hash hash_key, hm_cmp cmp_key, hm
  * 
  * @return - Return `invalid_index(SIZE_MAX)` when key is not existed in set
  */
-static size_t hm_set_get_index(hm_set* set, void* key) {
+static size_t hm_set_get_index(hm_set* set, const void* key) {
     assert(set != NULL);
 
     size_t s = set->size, l = set->len;
@@ -373,7 +373,7 @@ static size_t hm_set_get_index(hm_set* set, void* key) {
  * 
  * @warning - Change key is prohibited
  */
-hm_set_entry hm_set_get(hm_set* set, void* key) {
+hm_set_entry hm_set_get(hm_set* set, const void* key) {
     assert(set != NULL);
 
     size_t s = set->size, l = set->len;
@@ -397,7 +397,7 @@ hm_set_entry hm_set_get(hm_set* set, void* key) {
  * 
  * @return - Return `(hm_set_entry){NULL}` when key is not existed in set
  */
-hm_set_entry hm_set_pop(hm_set* set, void* key) {
+hm_set_entry hm_set_pop(hm_set* set, const void* key) {
     assert(set != NULL);
 
     size_t s = set->size, l = set->len;
@@ -423,7 +423,7 @@ hm_set_entry hm_set_pop(hm_set* set, void* key) {
  * @return - Return `hm_set_ret_suc` when delete success
  * @return - Return `hm_set_ret_none` when key is not existed in set
  */
-hm_set_ret hm_set_del(hm_set* set, void* key) {
+hm_set_ret hm_set_del(hm_set* set, const void* key) {
     assert(set != NULL);
 
     size_t s = set->size, l = set->len;
@@ -589,7 +589,7 @@ void hm_set_iter_move_next(hm_set_iter* iter) {
  * 
  * @return - Return a `negative number` when the length of the set is `0`
  */
-double hm_set_get_load_factor(hm_set* set) {
+double hm_set_get_load_factor(const hm_set* set) {
     assert(set != NULL);
 
     if (set->len) {

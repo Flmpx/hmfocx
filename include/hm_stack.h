@@ -45,8 +45,8 @@ typedef struct hm_stack {
  * Simple functions
  */
 
-extern size_t hm_stack_size(hm_stack* stack);
-extern size_t hm_stack_capacity(hm_stack* stack);
+extern size_t hm_stack_size(const hm_stack* stack);
+extern size_t hm_stack_capacity(const hm_stack* stack);
 
 
 /**
@@ -62,8 +62,8 @@ extern hm_stack_ret hm_stack_init_dynamic_grow(hm_stack* stack, size_t start_cap
  * Judge
  */
 
-extern bool hm_stack_is_full(hm_stack* stack);
-extern bool hm_stack_is_empty(hm_stack* stack);
+extern bool hm_stack_is_full(const hm_stack* stack);
+extern bool hm_stack_is_empty(const hm_stack* stack);
 
 
 /**

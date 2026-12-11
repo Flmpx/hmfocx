@@ -48,8 +48,8 @@
 
 > **Small Functions**
 ```c
-size_t hm_stack_size(hm_stack* stack);
-size_t hm_stack_capacity(hm_stack* stack);
+size_t hm_stack_size(const hm_stack* stack);
+size_t hm_stack_capacity(const hm_stack* stack);
 ```
 <br><br><br>
 
@@ -213,12 +213,12 @@ int main()
 /**
  * Check if the stack is full
  */
-bool hm_stack_is_full(hm_stack* stack);
+bool hm_stack_is_full(const hm_stack* stack);
 
 /**
  * Check if the stack is empty
  */
-bool hm_stack_is_empty(hm_stack* stack);
+bool hm_stack_is_empty(const hm_stack* stack);
 ```
 <details>
 <summary>try: judge</summary>

@@ -41,8 +41,8 @@ typedef struct hm_str {
  * Small Functions
  */
 
-extern size_t hm_str_len(hm_str* str);
-extern size_t hm_str_capacity(hm_str* str);
+extern size_t hm_str_len(const hm_str* str);
+extern size_t hm_str_capacity(const hm_str* str);
 
 
 /**
@@ -57,7 +57,7 @@ extern hm_str_ret hm_str_init_reserve(hm_str* str, size_t capacity);
  * Append
  */
 
-extern hm_str_ret hm_str_append(hm_str* str, hm_str* sub_str);
+extern hm_str_ret hm_str_append(hm_str* str, const hm_str* sub_str);
 extern hm_str_ret hm_str_append_cstr(hm_str* str, const char* sub_str, size_t sub_str_len);
 extern hm_str_ret hm_str_append_ch(hm_str* str, char ch);
 
@@ -71,8 +71,8 @@ extern char* hm_str_get(hm_str* str, size_t index);
  * Cmp
  */
 
-extern int hm_str_cmp(hm_str* str_1, hm_str* str_2);
-extern int hm_str_cmp_cstr(hm_str* str_1, const char* str_2, size_t str_2_len);
+extern int hm_str_cmp(const hm_str* str_1, const hm_str* str_2);
+extern int hm_str_cmp_cstr(const hm_str* str_1, const char* str_2, size_t str_2_len);
 
 
 /**
