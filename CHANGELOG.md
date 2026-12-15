@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-15
+
 ### Added
 - Add a new function of `hm_str` to append itself, the detail see [Str Document](./docs/hm_str.md#append)
 - Add cmp function for `hm_str`  
@@ -35,7 +37,7 @@
 
 
 ### Removed
-- The old iterator of list is removed now(from [0.6.0 Deprecated](#deprecated))
+- The old iterator of list is removed now (from 0.6.0 Deprecated)
 
 ## [0.15.0] - 2026-09-29
 
